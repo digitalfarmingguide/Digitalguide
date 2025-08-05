@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="49OSAOG_JeBotdj6fMHtd";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Farming Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --primary-dark: #388E3C;
+            --secondary: #FF9800;
+            --light: #F5F5F5;
+            --dark: #333;
+            --gray: #757575;
+            --background: #E8F5E9;
+            --card-bg: #FFFFFF;
+            --shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        .logo h1 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: var(--primary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Main Content Styles */
+        main {
+            padding: 30px 0;
+        }
+        
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .card h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Home Page */
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .hero h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .feature-card h4 {
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+        }
+        
+        /* Crop Guide */
+        .crops-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .crop-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .crop-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .crop-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .crop-info {
+            padding: 15px;
+        }
+        
+        .crop-info h4 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+        
+        .crop-stages {
+            margin-top: 15px;
+        }
+        
+        .stage {
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        /* Disease Detector */
+        .disease-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .camera-box {
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .camera-box img {
+            max-width: 100%;
+            max-height: 100%;
+            display: none;
+        }
+        
+        .camera-box.active img {
+            display: block;
+        }
+        
+        .camera-box i {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .camera-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #F57C00;
+        }
+        
+        .result-box {
+            padding: 20px;
+            background-color: #f0f7f0;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            margin-top: 20px;
+            display: none;
+        }
+        
+        /* Farming Tips */
+        .tip-container {
+            text-align: center;
+            padding: 30px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .tip-text {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--dark);
+            margin-bottom: 25px;
+        }
+        
+        .tip-author {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Weather Info */
+        .weather-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .weather-card {
+            flex: 1;
+            min-width: 250px;
+            background: linear-gradient(135deg, #64B5F6, #1E88E5);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .weather-icon {
+            font-size: 4rem;
+            margin: 15px 0;
+        }
+        
+        .weather-temp {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .weather-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .weather-detail {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        /* Record Book */
+        .record-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .records-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .records-table th, .records-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .records-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .records-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .contact-info {
+            background-color: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .footer-section h3 {
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            margin-top: 20px;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: var(--primary-dark);
+                flex-direction: column;
+                padding: 20px;
+                gap: 10px;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <h1>Digital Farming Assistant</h1>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#" class="nav-link active" data-section="home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#" class="nav-link" data-section="crop-guide"><i class="fas fa-leaf"></i> Crop Guide</a></li>
+                    <li><a href="#" class="nav-link" data-section="disease-detector"><i class="fas fa-diagnoses"></i> Disease Detector</a></li>
+                    <li><a href="#" class="nav-link" data-section="farming-tips"><i class="fas fa-lightbulb"></i> Farming Tips</a></li>
+                    <li><a href="#" class="nav-link" data-section="weather"><i class="fas fa-cloud-sun"></i> Weather</a></li>
+                    <li><a href="#" class="nav-link" data-section="record-book"><i class="fas fa-book"></i> Record Book</a></li>
+                    <li><a href="#" class="nav-link" data-section="about"><i class="fas fa-info-circle"></i> About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h2>Welcome to Digital Farming Assistant</h2>
+                <p>Your smart companion for modern farming practices</p>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-hands-helping"></i> How We Can Help</h3>
+                <p>Digital Farming Assistant provides Zambian farmers with essential tools and information to improve crop yields, detect plant diseases early, and make informed farming decisions. Our platform is designed specifically for small-scale farmers in Solwezi and across Zambia.</p>
+            </div>
+            
+            <h2 class="section-title"><i class="fas fa-star"></i> Key Features</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card" data-section="crop-guide">
+                    <i class="fas fa-seedling"></i>
+                    <h4>Crop Guide</h4>
+                    <p>Detailed information on planting, growing, and harvesting various crops</p>
+                </div>
+                
+                <div class="feature-card" data-section="disease-detector">
+                    <i class="fas fa-diagnoses"></i>
+                    <h4>Disease Detector</h4>
+                    <p>Identify plant diseases from leaf images with our AI-powered tool</p>
+                </div>
+                
+                <div class="feature-card" data-section="farming-tips">
+                    <i class="fas fa-lightbulb"></i>
+                    <h4>Farming Tips</h4>
+                    <p>Expert advice and best practices for successful farming</p>
+                </div>
+                
+                <div class="feature-card" data-section="weather">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h4>Weather Forecast</h4>
+                    <p>Accurate weather information for better planning</p>
+                </div>
+                
+                <div class="feature-card" data-section="record-book">
+                    <i class="fas fa-book"></i>
+                    <h4>Record Book</h4>
+                    <p>Track your planting and harvest data for better management</p>
+                </div>
+                
+                <div class="feature-card" data-section="about">
+                    <i class="fas fa-info-circle"></i>
+                    <h4>Local Support</h4>
+                    <p>Contact information for personalized assistance</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Crop Guide Section -->
+        <section id="crop-guide" class="section">
+            <h2 class="section-title"><i class="fas fa-leaf"></i> Crop Guide</h2>
+            
+            <div class="card">
+                <h3><i class="fas fa-info-circle"></i> Essential Crops for Zambian Farmers</h3>
+                <p>Select a crop to view detailed information about planting, care, and harvesting.</p>
+            </div>
+            
+            <div class="crops-container">
+                <div class="crop-card">
+                    <div class="crop-img" style="background-image: url('https://images.unsplash.com/photo-1500829243541-74b677fecc30?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="crop-info">
+                        <h4><i class="fas fa-wheat"></i> Maize</h4>
+                        <p>Zambia's staple food crop, grown throughout the country. Best suited for regions with well-distributed rainfall.</p>
+                        
+                        <div class="crop-stages">
+                            <div class="stage">
+                                <strong>Planting:</strong> Nov-Dec (with first rains)
+                            </div>
+                            <div class="stage">
+                                <strong>Fertilizing:</strong> Apply basal dressing at planting, top dressing at 4-6 weeks
+                            </div>
+                            <div class="stage">
+                                <strong>Harvest:</strong> May-July (120-150 days)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="crop-card">
+                    <div class="crop-img" style="background-image: url('https://images.unsplash.com/photo-1553536645-f83758b55d23?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="crop-info">
+                        <h4><i class="fas fa-tree"></i> Cassava</h4>
+                        <p>Drought-resistant root crop, ideal for Zambia's changing climate. Grown mainly in Northern and Luapula provinces.</p>
+                        
+                        <div class="crop-stages">
+                            <div class="stage">
+                                <strong>Planting:</strong> Sep-Nov (cuttings)
+                            </div>
+                            <div class="stage">
+                                <strong>Care:</strong> Weed regularly for first 3 months
+                            </div>
+                            <div class="stage">
+                                <strong>Harvest:</strong> 9-24 months after planting
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="crop-card">
+                    <div class="crop-img" style="background-image: url('https://images.unsplash.com/photo-1561136594-7f68413baa99?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="crop-info">
+                        <h4><i class="fas fa-apple-alt"></i> Tomatoes</h4>
+                        <p>Important cash crop with high market demand. Requires careful pest management.</p>
+                        
+                        <div class="crop-stages">
+                            <div class="stage">
+                                <strong>Planting:</strong> Seedlings transplanted Feb-Mar or Aug-Sep
+                            </div>
+                            <div class="stage">
+                                <strong>Care:</strong> Staking, regular watering, pest control
+                            </div>
+                            <div class="stage">
+                                <strong>Harvest:</strong> 70-90 days after transplanting
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Disease Detector Section -->
+        <section id="disease-detector" class="section">
+            <h2 class="section-title"><i class="fas fa-diagnoses"></i> Disease Detector</h2>
+            
+            <div class="card">
+                <h3><i class="fas fa-camera"></i> Plant Disease Identification</h3>
+                <p>Upload an image of a plant leaf to detect possible diseases. Our AI system will analyze the image and provide recommendations.</p>
+            </div>
+            
+            <div class="disease-container">
+                <div class="camera-box" id="cameraBox">
+                    <i class="fas fa-camera"></i>
+                    <p>Click here or drag an image to upload</p>
+                    <img id="previewImg" src="" alt="Preview">
+                    <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                </div>
+                
+                <div class="camera-controls">
+                    <button class="btn" id="captureBtn"><i class="fas fa-camera"></i> Upload Image</button>
+                    <button class="btn btn-secondary" id="analyzeBtn" disabled><i class="fas fa-search"></i> Analyze</button>
+                    <button class="btn" id="resetBtn"><i class="fas fa-redo"></i> Reset</button>
+                </div>
+                
+                <div class="result-box" id="resultBox">
+                    <h3><i class="fas fa-clipboard-check"></i> Analysis Result</h3>
+                    <div id="diseaseResult">
+                        <!-- Results will appear here -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card" style="margin-top: 20px;">
+                <h3><i class="fas fa-book-medical"></i> Common Diseases in Zambia</h3>
+                <p><strong>Maize:</strong> Maize Lethal Necrosis, Gray Leaf Spot, Northern Corn Leaf Blight</p>
+                <p><strong>Cassava:</strong> Cassava Mosaic Disease, Cassava Brown Streak Disease</p>
+                <p><strong>Tomatoes:</strong> Early Blight, Late Blight, Bacterial Wilt</p>
+            </div>
+        </section>
+
+        <!-- Farming Tips Section -->
+        <section id="farming-tips" class="section">
+            <h2 class="section-title"><i class="fas fa-lightbulb"></i> Farming Tips</h2>
+            
+            <div class="card">
+                <h3><i class="fas fa-star"></i> Today's Expert Tip</h3>
+                <div class="tip-container">
+                    <p class="tip-text" id="dailyTip">"Water your crops early in the morning to reduce evaporation loss and prevent fungal diseases."</p>
+                    <p class="tip-author">- Agricultural Extension Officer, Solwezi District</p>
+                    <button class="btn" id="newTipBtn"><i class="fas fa-sync-alt"></i> New Tip</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-clipboard-list"></i> Essential Farming Practices</h3>
+                <div class="tip-list">
+                    <div class="tip-item">
+                        <h4><i class="fas fa-tint"></i> Water Management</h4>
+                        <p>Implement drip irrigation to conserve water and deliver it directly to plant roots. Collect rainwater during the wet season for use during dry periods.</p>
+                    </div>
+                    
+                    <div class="tip-item">
+                        <h4><i class="fas fa-recycle"></i> Soil Health</h4>
+                        <p>Practice crop rotation to maintain soil fertility. Use green manure and compost to enrich your soil naturally without expensive fertilizers.</p>
+                    </div>
+                    
+                    <div class="tip-item">
+                        <h4><i class="fas fa-bug"></i> Pest Control</h4>
+                        <p>Use neem oil spray as a natural pesticide. Introduce beneficial insects like ladybugs to control aphid populations.</p>
+                    </div>
+                    
+                    <div class="tip-item">
+                        <h4><i class="fas fa-seedling"></i> Seed Selection</h4>
+                        <p>Choose certified seeds adapted to Zambia's climate. Save seeds from your best-performing plants for next season's planting.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weather Section -->
+        <section id="weather" class="section">
+            <h2 class="section-title"><i class="fas fa-cloud-sun"></i> Weather Information</h2>
+            
+            <div class="card">
+                <h3><i class="fas fa-map-marker-alt"></i> Current Weather for Solwezi, Zambia</h3>
+                <div class="weather-container">
+                    <div class="weather-card">
+                        <i class="fas fa-sun weather-icon"></i>
+                        <div class="weather-temp">28°C</div>
+                        <div class="weather-desc">Sunny</div>
+                        <div class="weather-details">
+                            <div class="weather-detail">
+                                <i class="fas fa-wind"></i> Wind: 12 km/h
+                            </div>
+                            <div class="weather-detail">
+                                <i class="fas fa-tint"></i> Humidity: 45%
+                            </div>
+                            <div class="weather-detail">
+                                <i class="fas fa-compress-alt"></i> Pressure: 1012 hPa
+                            </div>
+                            <div class="weather-detail">
+                                <i class="fas fa-eye"></i> Visibility: 10 km
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="weather-card">
+                        <h4><i class="fas fa-calendar-day"></i> 3-Day Forecast</h4>
+                        <div class="forecast-item">
+                            <div>Tomorrow</div>
+                            <div><i class="fas fa-cloud-sun"></i> 27°C / 16°C</div>
+                        </div>
+                        <div class="forecast-item">
+                            <div>Day 2</div>
+                            <div><i class="fas fa-cloud-showers-heavy"></i> 24°C / 17°C</div>
+                        </div>
+                        <div class="forecast-item">
+                            <div>Day 3</div>
+                            <div><i class="fas fa-cloud-sun"></i> 26°C / 15°C</div>
+                        </div>
+                        
+                        <div style="margin-top: 20px;">
+                            <h4><i class="fas fa-cloud-rain"></i> Rainfall Advisory</h4>
+                            <p>Light showers expected in 2 days. Good time for planting drought-resistant crops.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-calendar-alt"></i> Seasonal Farming Calendar</h3>
+                <p>Plan your farming activities according to Zambia's seasons:</p>
+                <ul style="padding-left: 20px; margin-top: 10px;">
+                    <li><strong>Rainy Season (Nov-Apr):</strong> Planting time for most crops</li>
+                    <li><strong>Cool Dry Season (May-Aug):</strong> Harvesting period</li>
+                    <li><strong>Hot Dry Season (Sep-Oct):</strong> Land preparation, irrigation</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Record Book Section -->
+        <section id="record-book" class="section">
+            <h2 class="section-title"><i class="fas fa-book"></i> Farm Record Book</h2>
+            
+            <div class="card">
+                <h3><i class="fas fa-plus-circle"></i> Add New Record</h3>
+                <form class="record-form" id="recordForm">
+                    <div class="form-group">
+                        <label for="cropName"><i class="fas fa-seedling"></i> Crop Name</label>
+                        <select id="cropName" required>
+                            <option value="">Select Crop</option>
+                            <option value="maize">Maize</option>
+                            <option value="cassava">Cassava</option>
+                            <option value="tomato">Tomato</option>
+                            <option value="beans">Beans</option>
+                            <option value="sunflower">Sunflower</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="plantingDate"><i class="fas fa-calendar-check"></i> Planting Date</label>
+                        <input type="date" id="plantingDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="harvestDate"><i class="fas fa-calendar-day"></i> Harvest Date</label>
+                        <input type="date" id="harvestDate">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="harvestQty"><i class="fas fa-weight"></i> Harvest Quantity (kg)</label>
+                        <input type="number" id="harvestQty" min="0" step="0.1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes"><i class="fas fa-sticky-note"></i> Notes</label>
+                        <input type="text" id="notes" placeholder="Observations, challenges, etc.">
+                    </div>
+                </form>
+                <button class="btn" id="saveRecordBtn"><i class="fas fa-save"></i> Save Record</button>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-history"></i> Previous Records</h3>
+                <table class="records-table" id="recordsTable">
+                    <thead>
+                        <tr>
+                            <th>Crop</th>
+                            <th>Planted</th>
+                            <th>Harvested</th>
+                            <th>Quantity (kg)</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsBody">
+                        <!-- Records will be added here dynamically -->
+                    </tbody>
+                </table>
+                <div style="margin-top: 15px;">
+                    <button class="btn" id="exportBtn"><i class="fas fa-download"></i> Export to CSV</button>
+                    <button class="btn btn-secondary" id="clearBtn"><i class="fas fa-trash-alt"></i> Clear Records</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <h2 class="section-title"><i class="fas fa-info-circle"></i> About Digital Farming Assistant</h2>
+            
+            <div class="card">
+                <h3><i class="fas fa-hands-helping"></i> Our Mission</h3>
+                <p>Digital Farming Assistant was created to empower Zambian small-scale farmers with technology-driven solutions. Our goal is to improve agricultural productivity, reduce crop losses, and enhance food security in Zambia through accessible digital tools.</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="card">
+                    <h3><i class="fas fa-user"></i> About the Developer</h3>
+                    <p><strong>Paul Kabalila</strong> is an agricultural technology enthusiast from Solwezi, Zambia. With a background in both farming and technology, Paul developed this platform to address the specific challenges faced by local farmers.</p>
+                    <p>His vision is to make modern farming knowledge accessible to every farmer in Zambia, regardless of their location or education level.</p>
+                </div>
+                
+                <div class="card contact-info">
+                    <h3><i class="fas fa-address-card"></i> Contact Information</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>Solwezi, Zambia</div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>+260 768 092168</div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>digitalfarmingguide@gmail.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>Available: Mon-Fri, 8:00 AM - 5:00 PM</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-question-circle"></i> Frequently Asked Questions</h3>
+                <div class="faq-item">
+                    <h4>Is this service free for farmers?</h4>
+                    <p>Yes, Digital Farming Assistant is completely free for all Zambian farmers. We believe in accessible agricultural knowledge for everyone.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Do I need internet access to use this platform?</h4>
+                    <p>While some features require internet, we've designed core functions like the Crop Guide and Record Book to work offline once loaded.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Can I get training on how to use this platform?</h4>
+                    <p>Yes! We conduct free training sessions in Solwezi monthly. Contact us for the next schedule.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>Digital Farming Assistant</h3>
+                <p>Your smart companion for modern farming practices in Zambia.</p>
+                <p>Empowering farmers through technology since 2025.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#" data-section="crop-guide"><i class="fas fa-leaf"></i> Crop Guide</a></li>
+                    <li><a href="#" data-section="disease-detector"><i class="fas fa-diagnoses"></i> Disease Detector</a></li>
+                    <li><a href="#" data-section="farming-tips"><i class="fas fa-lightbulb"></i> Farming Tips</a></li>
+                    <li><a href="#" data-section="record-book"><i class="fas fa-book"></i> Record Book</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Solwezi, Zambia</p>
+                <p><i class="fas fa-phone"></i> +260 768 092168</p>
+                <p><i class="fas fa-envelope"></i> digitalfarmingguide@gmail.com</p>
+            </div>
+        </div>
+        
+        <div class="container footer-bottom">
+            <p>&copy; 2025 Digital Farming Assistant. All rights reserved.</p>
+            <p>Developed by Paul Kabalila - Solwezi, Zambia</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navMenu = document.getElementById('navMenu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+            
+            // Navigation between sections
+            const navLinks = document.querySelectorAll('.nav-link, .feature-card');
+            const sections = document.querySelectorAll('.section');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Close mobile menu if open
+                    navMenu.classList.remove('active');
+                    
+                    // Get target section
+                    const targetSection = this.getAttribute('data-section');
+                    
+                    // Update active nav link
+                    navLinks.forEach(navLink => {
+                        navLink.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Show target section
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === targetSection) {
+                            section.classList.add('active');
+                        }
+                    });
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // Disease Detector functionality
+            const cameraBox = document.getElementById('cameraBox');
+            const imageUpload = document.getElementById('imageUpload');
+            const previewImg = document.getElementById('previewImg');
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const resultBox = document.getElementById('resultBox');
+            const diseaseResult = document.getElementById('diseaseResult');
+            
+            cameraBox.addEventListener('click', function() {
+                imageUpload.click();
+            });
+            
+            imageUpload.addEventListener('change', function(e) {
+                if (e.target.files && e.target.files[0]) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(event) {
+                        previewImg.src = event.target.result;
+                        cameraBox.classList.add('active');
+                        analyzeBtn.disabled = false;
+                    }
+                    
+                    reader.readAsDataURL(e.target.files[0]);
+                }
+            });
+            
+            analyzeBtn.addEventListener('click', function() {
+                // Show loading indicator
+                diseaseResult.innerHTML = '<p><i class="fas fa-spinner fa-spin"></i> Analyzing image...</p>';
+                resultBox.style.display = 'block';
+                
+                // Simulate analysis delay
+                setTimeout(() => {
+                    // Sample results - in a real app, this would come from an API
+                    const diseases = [
+                        { name: "Maize Rust", confidence: 85, solution: "Apply fungicide and remove infected leaves." },
+                        { name: "Cassava Mosaic", confidence: 72, solution: "Remove infected plants and use resistant varieties." },
+                        { name: "Tomato Blight", confidence: 68, solution: "Apply copper-based fungicide and improve air circulation." }
+                    ];
+                    
+                    const randomDisease = diseases[Math.floor(Math.random() * diseases.length)];
+                    
+                    diseaseResult.innerHTML = `
+                        <div style="margin-bottom: 15px;">
+                            <h4>Detected Disease: ${randomDisease.name}</h4>
+                            <p>Confidence: ${randomDisease.confidence}%</p>
+                        </div>
+                        <div style="background-color: #e3f2fd; padding: 15px; border-radius: 8px;">
+                            <h4><i class="fas fa-clinic-medical"></i> Recommended Solution:</h4>
+                            <p>${randomDisease.solution}</p>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <p><i class="fas fa-info-circle"></i> For more assistance, contact our support team.</p>
+                        </div>
+                    `;
+                }, 2000);
+            });
+            
+            resetBtn.addEventListener('click', function() {
+                imageUpload.value = '';
+                previewImg.src = '';
+                cameraBox.classList.remove('active');
+                analyzeBtn.disabled = true;
+                resultBox.style.display = 'none';
+            });
+            
+            // Farming Tips functionality
+            const dailyTip = document.getElementById('dailyTip');
+            const newTipBtn = document.getElementById('newTipBtn');
+            
+            const tips = [
+                "Rotate your crops each season to prevent soil depletion and reduce pest problems.",
+                "Plant marigolds around your vegetable garden to naturally repel pests.",
+                "Use mulch to conserve soil moisture and suppress weeds around your plants.",
+                "Test your soil pH every 2-3 years to ensure optimal nutrient availability.",
+                "Water plants at the base rather than overhead to prevent fungal diseases.",
+                "Plant companion crops like beans and maize together for natural support and nitrogen fixation.",
+                "Harvest leafy vegetables in the morning when their water content is highest.",
+                "Use neem oil as a natural pesticide that's safe for beneficial insects.",
+                "Create compost from kitchen scraps and garden waste to enrich your soil.",
+                "Allow some crops like okra to mature fully for seed saving for next season."
+            ];
+            
+            function getRandomTip() {
+                return tips[Math.floor(Math.random() * tips.length)];
+            }
+            
+            newTipBtn.addEventListener('click', function() {
+                dailyTip.textContent = `"${getRandomTip()}"`;
+            });
+            
+            // Record Book functionality
+            const recordForm = document.getElementById('recordForm');
+            const saveRecordBtn = document.getElementById('saveRecordBtn');
+            const recordsBody = document.getElementById('recordsBody');
+            const exportBtn = document.getElementById('exportBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            
+            // Load saved records from localStorage
+            let records = JSON.parse(localStorage.getItem('farmRecords')) || [];
+            
+            function renderRecords() {
+                recordsBody.innerHTML = '';
+                
+                if (records.length === 0) {
+                    recordsBody.innerHTML = '<tr><td colspan="5" style="text-align: center;">No records found. Add your first record above.</td></tr>';
+                    return;
+                }
+                
+                records.forEach((record, index) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${record.crop}</td>
+                        <td>${record.plantingDate}</td>
+                        <td>${record.harvestDate || '-'}</td>
+                        <td>${record.harvestQty || '-'}</td>
+                        <td>${record.notes || '-'}</td>
+                    `;
+                    recordsBody.appendChild(row);
+                });
+            }
+            
+            saveRecordBtn.addEventListener('click', function() {
+                const cropName = document.getElementById('cropName').value;
+                const plantingDate = document.getElementById('plantingDate').value;
+                const harvestDate = document.getElementById('harvestDate').value;
+                const harvestQty = document.getElementById('harvestQty').value;
+                const notes = document.getElementById('notes').value;
+                
+                if (!cropName || !plantingDate) {
+                    alert('Please fill in required fields: Crop Name and Planting Date');
+                    return;
+                }
+                
+                records.push({
+                    crop: cropName,
+                    plantingDate,
+                    harvestDate,
+                    harvestQty,
+                    notes
+                });
+                
+                // Save to localStorage
+                localStorage.setItem('farmRecords', JSON.stringify(records));
+                
+                // Update table
+                renderRecords();
+                
+                // Reset form
+                recordForm.reset();
+            });
+            
+            exportBtn.addEventListener('click', function() {
+                if (records.length === 0) {
+                    alert('No records to export');
+                    return;
+                }
+                
+                let csvContent = "data:text/csv;charset=utf-8,";
+                csvContent += "Crop,Planting Date,Harvest Date,Quantity (kg),Notes\n";
+                
+                records.forEach(record => {
+                    csvContent += `"${record.crop}","${record.plantingDate}","${record.harvestDate || ''}","${record.harvestQty || ''}","${record.notes || ''}"\n`;
+                });
+                
+                const encodedUri = encodeURI(csvContent);
+                const link = document.createElement("a");
+                link.setAttribute("href", encodedUri);
+                link.setAttribute("download", "farm_records.csv");
+                document.body.appendChild(link);
+                
+                link.click();
+            });
+            
+            clearBtn.addEventListener('click', function() {
+                if (confirm('Are you sure you want to clear all records? This cannot be undone.')) {
+                    records = [];
+                    localStorage.removeItem('farmRecords');
+                    renderRecords();
+                }
+            });
+            
+            // Initialize records display
+            renderRecords();
+        });
+    </script>
+</body>
+</html>
